@@ -1,0 +1,272 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Outfit', sans-serif;
+    overflow: hidden;
+}
+
+/* =========================
+   BACKGROUND (AURORA)
+========================= */
+
+body {
+    background: #ffdde6;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.7;
+    animation: float 10s infinite ease-in-out;
+}
+
+.blob1 {
+    width: 300px;
+    height: 300px;
+    background: #ff4d8d;
+    top: -100px;
+    left: -100px;
+}
+
+.blob2 {
+    width: 350px;
+    height: 350px;
+    background: #ff9ec4;
+    top: 40%;
+    right: -120px;
+    animation-delay: 2s;
+}
+
+.blob3 {
+    width: 250px;
+    height: 250px;
+    background: #ffffff;
+    bottom: -80px;
+    left: 30%;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-30px); }
+}
+
+/* =========================
+   SCREEN SYSTEM
+========================= */
+
+.screen {
+    position: absolute;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 2;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* =========================
+   GLASS CARD
+========================= */
+
+.glass-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    border-radius: 25px;
+
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255,255,255,0.4);
+
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+
+    text-align: center;
+    color: #020101;
+}
+
+/* =========================
+   TEXT
+========================= */
+
+h1, h2, h3 {
+    margin-bottom: 10px;
+}
+
+p {
+    margin-bottom: 15px;
+    opacity: 0.9;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.primaryButton {
+    margin-top: 15px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 50px;
+
+    background: #ff4d8d;
+    color: white;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.primaryButton:active {
+    transform: scale(0.95);
+}
+
+/* YES / NO BUTTONS */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.yesButton {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 50px;
+    background: #ff4d8d;
+    color: white;
+    font-weight: bold;
+}
+
+.noButton {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 50px;
+    background: white;
+    color: #ff4d8d;
+    font-weight: bold;
+    position: relative;
+    z-index: 9999;
+}
+
+/* =========================
+   HEART
+========================= */
+
+.logoHeart {
+    font-size: 40px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* =========================
+   TYPEWRITER
+========================= */
+
+#typewriter {
+    min-height: 80px;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   TICKET
+========================= */
+
+.ticket {
+    background: white;
+    color: #ff4d8d;
+    padding: 25px;
+    border-radius: 20px;
+}
+
+.ticketLine {
+    height: 2px;
+    background: #ff4d8d;
+    margin: 10px 0;
+}
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 15px 0;
+}
+
+.photo {
+    width: 80px;
+    height: 80px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 10px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 480px) {
+    .glass-card {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+}
+
+/* =========================
+   YES BUTTON TAKEOVER (MOBILE FIX)
+========================= */
+
+.yesButton.takeover {
+    position: fixed !important; /* Lumabas sa card at kumapit sa mismong screen */
+    inset: 0 !important;        /* Sakupin ang top, bottom, left, right */
+    width: 100vw !important;    /* 100% ng lapad ng cellphone */
+    height: 100vh !important;   /* 100% ng taas ng cellphone */
+    border-radius: 0 !important; /* Alisin ang kurbada sa gilid */
+    z-index: 10000 !important;  /* Siguraduhing nasa ibabaw ng lahat */
+    
+    /* Center ang text na "YES ❤️" sa gitna ng screen */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 2.5rem !important;
+    
+    /* PINAKAMAHALAGA: I-override ang lumalaking scale mula sa JS */
+    transform: scale(1) !important; 
+    
+    /* Baguhin ang kulay para sakop ang pink aura mo */
+    background: #ff4d8d !important; 
+    color: white !important;
+}
